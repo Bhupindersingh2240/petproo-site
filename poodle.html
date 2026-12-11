@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poodle — Breed Guide, Puppies, Food & Grooming | Pet Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="all" data-breed="POODLE">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><span class="logo-badge"><i class="fa-solid fa-paw"></i></span><span class="brand-text">pet<strong>pro</strong></span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="adopt.html" class="nav-link">ADOPT / BUY</a>
+        <a href="services.html" class="nav-link">PET SERVICES</a>
+        <a href="gadgets.html" class="nav-link">PET GADGETS</a>
+        <a href="food.html" class="nav-link">PET FOOD</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="cartToggleBtn"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge" id="cartCount">0</span></button>
+        <div id="authArea"><button class="btn-coral" id="openAuthBtn">SIGN IN / REGISTER</button></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="breed-hero" id="breedHeroSection"></section>
+
+  <section class="catalog-section" id="catalogSection">
+    <div class="container">
+      <div class="subcat-bar">
+        <button class="subcat-btn active" onclick="filterSubcategory('all', this)"><i class="fa-solid fa-border-all"></i> All Poodle Items</button>
+        <button class="subcat-btn" onclick="filterSubcategory('breeders', this)"><i class="fa-solid fa-paw"></i> Breeders & Adoption</button>
+        <button class="subcat-btn" onclick="filterSubcategory('nutrition', this)"><i class="fa-solid fa-bowl-food"></i> Breed Nutrition</button>
+        <button class="subcat-btn" onclick="filterSubcategory('grooming', this)"><i class="fa-solid fa-scissors"></i> Grooming & Health</button>
+        <button class="subcat-btn" onclick="filterSubcategory('gear', this)"><i class="fa-solid fa-bone"></i> Gear & Gadgets</button>
+      </div>
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-heading left">POODLE <span>SUBCATEGORIES</span></h2>
+          <p class="catalog-subtitle" id="activeFilterText"></p>
+        </div>
+        <input type="text" id="pageSearchInput" class="page-search-box" placeholder="Search Poodle items..." />
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container footer-inner"><div class="footer-brand"><span class="logo-badge"><i class="fa-solid fa-paw"></i></span><span class="brand-text white">pet<strong>pro</strong></span></div><p>© 2026 Pet Pro Marketplace & Care. All rights reserved.</p></div></footer>
+  <div class="glass-modal-backdrop" id="authModal"><div class="glass-modal-card"><button class="modal-close-btn" id="closeAuthBtn"><i class="fa-solid fa-xmark"></i></button><div class="auth-header"><span class="logo-badge"><i class="fa-solid fa-paw"></i></span><h3>Welcome to Pet Pro</h3><p>Sign in to manage bookings, orders & pet profiles</p></div><div class="auth-tabs"><button class="auth-tab active" id="tabSignIn" type="button">Sign In</button><button class="auth-tab" id="tabSignUp" type="button">Sign Up</button></div><form class="auth-form active" id="signInForm"><div class="glass-input-group"><label>Email Address</label><input type="email" id="loginEmail" required /></div><div class="glass-input-group"><label>Password</label><input type="password" id="loginPassword" required /></div><p class="auth-message" id="loginMsg"></p><button type="submit" class="btn-coral full-width">SIGN IN</button></form><form class="auth-form" id="signUpForm"><div class="glass-input-group"><label>Full Name</label><input type="text" id="regName" required /></div><div class="glass-input-group"><label>Email Address</label><input type="email" id="regEmail" required /></div><div class="glass-input-group"><label>Pet Type</label><select id="regPetType"><option value="Dog">Dog Parent</option><option value="Cat">Cat Parent</option></select></div><div class="glass-input-group"><label>Create Password</label><input type="password" id="regPassword" minlength="6" required /></div><p class="auth-message" id="regMsg"></p><button type="submit" class="btn-coral full-width">CREATE ACCOUNT</button></form></div></div>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="glass-cart-drawer" id="cartDrawer"><div class="cart-header"><h3>Your Pet Pro Bag</h3><button class="modal-close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button></div><div class="cart-items" id="cartItemsContainer"></div><div class="cart-footer"><div class="cart-total-row"><span>Total Amount</span><strong id="cartTotalAmount">₹0</strong></div><button class="btn-coral full-width" id="checkoutBtn">PROCEED TO CHECKOUT</button></div></aside>
+  <div class="glass-toast" id="toastNotification"></div>
+  <script src="app.js"></script>
+</body>
+</html>

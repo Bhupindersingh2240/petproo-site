@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Pro — Whether Big or Small, We Have All</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="all">
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-badge"><i class="fa-solid fa-paw"></i></span>
+        <span class="brand-text">pet<strong>pro</strong></span>
+      </a>
+
+      <nav class="nav-links">
+        <!-- Liquid Glass Dropdown 1 -->
+        <div class="glass-dropdown">
+          <button class="nav-link dropdown-trigger" type="button">
+            PET SERVICES <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="glass-dropdown-menu">
+            <a href="services.html">
+              <i class="fa-solid fa-scissors"></i>
+              <div>
+                <strong>Grooming & Spa</strong>
+                <span>Full bath, styling & nail care</span>
+              </div>
+            </a>
+            <a href="services.html">
+              <i class="fa-solid fa-stethoscope"></i>
+              <div>
+                <strong>Vet Consultation</strong>
+                <span>24/7 clinic & online doctors</span>
+              </div>
+            </a>
+            <a href="services.html">
+              <i class="fa-solid fa-award"></i>
+              <div>
+                <strong>Obedience Training</strong>
+                <span>Certified puppy & dog trainers</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Liquid Glass Dropdown 2 -->
+        <div class="glass-dropdown">
+          <button class="nav-link dropdown-trigger" type="button">
+            MARKETPLACE <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="glass-dropdown-menu">
+            <a href="food.html">
+              <i class="fa-solid fa-bowl-food"></i>
+              <div>
+                <strong>Pet Nutrition & Food</strong>
+                <span>Organic kibble, treats & supplements</span>
+              </div>
+            </a>
+            <a href="gadgets.html">
+              <i class="fa-solid fa-bone"></i>
+              <div>
+                <strong>Smart Gadgets & Toys</strong>
+                <span>GPS collars, feeders & interactive toys</span>
+              </div>
+            </a>
+            <a href="adopt.html">
+              <i class="fa-solid fa-dog"></i>
+              <div>
+                <strong>Verified Breeders & Adoption</strong>
+                <span>Healthy, vaccinated companions</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a href="#breedsSection" class="nav-link">POPULAR BREEDS</a>
+        <a href="#catalogSection" class="nav-link" onclick="resetAllFilters()">PET ABC</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="cartToggleBtn" title="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <div id="authArea">
+          <button class="btn-coral" id="openAuthBtn">SIGN IN / REGISTER</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <div class="coral-blob-badge">
+          <i class="fa-solid fa-dog blob-dog-icon"></i>
+          <p class="blob-sub">WHETHER</p>
+          <h1 class="blob-main">BIG<br><span>OR</span> SMALL</h1>
+          <p class="blob-footer">WE HAVE ALL</p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1000&q=85"
+          alt="Happy Dog with Toy"
+          class="hero-dog-img"
+        />
+      </div>
+    </div>
+
+    <!-- Floating Search Bar -->
+    <div class="container search-bar-wrapper">
+      <form class="floating-search-bar" id="heroSearchForm">
+        <div class="search-field">
+          <label for="searchInput">Search for</label>
+          <input type="text" id="searchInput" placeholder="Dog, gadgets, food, grooming..." />
+        </div>
+
+        <div class="search-divider"></div>
+
+        <!-- Custom Liquid Glass Category Dropdown in Search -->
+        <div class="search-field custom-select-wrapper" id="searchCategoryDropdown">
+          <label>Category</label>
+          <div class="custom-select-trigger" id="selectedCategoryLabel">
+            <span>All Categories</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="glass-select-options" id="searchCategoryOptions">
+            <div class="glass-option active" data-value="all">All Categories</div>
+            <div class="glass-option" data-value="adopt">Adopt / Buy a Pet</div>
+            <div class="glass-option" data-value="services">Pet Services</div>
+            <div class="glass-option" data-value="gadgets">Pet Gadgets</div>
+            <div class="glass-option" data-value="food">Pet Food</div>
+          </div>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="locationInput">Location</label>
+          <input type="text" id="locationInput" placeholder="Amritsar, Delhi, Mumbai..." value="Amritsar, Punjab" />
+        </div>
+
+        <button type="submit" class="search-submit-btn" title="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dark Charcoal Category Strip (Redirects to Dedicated Pages) -->
+  <section class="category-strip">
+    <div class="container">
+      <div class="category-cards">
+        <a href="adopt.html" class="cat-card">
+          <i class="fa-solid fa-paw"></i>
+          <span>BUY / ADOPT A PET</span>
+        </a>
+
+        <a href="services.html" class="cat-card active">
+          <i class="fa-solid fa-house-chimney-medical"></i>
+          <span>PET SERVICES</span>
+        </a>
+
+        <a href="gadgets.html" class="cat-card">
+          <i class="fa-solid fa-bone"></i>
+          <span>PET GADGETS</span>
+        </a>
+
+        <a href="food.html" class="cat-card">
+          <i class="fa-solid fa-bowl-food"></i>
+          <span>PET FOOD</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Breeds Section -->
+  <section class="breeds-section" id="breedsSection">
+    <div class="container">
+      <h2 class="section-heading">POPULAR <span>BREEDS</span></h2>
+
+      <div class="breeds-grid" id="breedsGrid"></div>
+
+      <div class="center-action">
+        <a href="adopt.html" class="btn-outline-coral" style="text-decoration:none; display:inline-block;">VIEW ALL BREEDS</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Marketplace & Services Catalog -->
+  <section class="catalog-section" id="catalogSection">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-heading left">EXPLORE <span>PET PRO</span></h2>
+          <p class="catalog-subtitle" id="activeFilterText">Showing all verified listings, gadgets, food & services</p>
+        </div>
+        <button class="btn-subtle" id="resetFilterBtn">Reset Filters</button>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-badge"><i class="fa-solid fa-paw"></i></span>
+        <span class="brand-text white">pet<strong>pro</strong></span>
+      </div>
+      <p>© 2026 Pet Pro Marketplace & Care. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Liquid Glass Sign In / Sign Up Modal -->
+  <div class="glass-modal-backdrop" id="authModal">
+    <div class="glass-modal-card">
+      <button class="modal-close-btn" id="closeAuthBtn"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="auth-header">
+        <span class="logo-badge"><i class="fa-solid fa-paw"></i></span>
+        <h3>Welcome to Pet Pro</h3>
+        <p>Sign in to manage bookings, orders & pet profiles</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignIn" type="button">Sign In</button>
+        <button class="auth-tab" id="tabSignUp" type="button">Sign Up</button>
+      </div>
+
+      <form class="auth-form active" id="signInForm">
+        <div class="glass-input-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="glass-input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <p class="auth-message" id="loginMsg"></p>
+        <button type="submit" class="btn-coral full-width">SIGN IN</button>
+      </form>
+
+      <form class="auth-form" id="signUpForm">
+        <div class="glass-input-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Bhupinder Singh" required />
+        </div>
+        <div class="glass-input-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="glass-input-group">
+          <label>Mobile Phone Number (For Booking Alerts)</label>
+          <input type="tel" id="regPhone" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="glass-input-group">
+          <label>Pet Type (Optional)</label>
+          <select id="regPetType">
+            <option value="Dog">Dog Parent</option>
+            <option value="Cat">Cat Parent</option>
+            <option value="Bird / Small Pet">Bird / Small Pet</option>
+            <option value="Looking to Adopt">Looking to Adopt</option>
+          </select>
+        </div>
+        <div class="glass-input-group">
+          <label>Create Password</label>
+          <input type="password" id="regPassword" placeholder="Min 6 characters" minlength="6" required />
+        </div>
+        <p class="auth-message" id="regMsg"></p>
+        <button type="submit" class="btn-coral full-width">CREATE ACCOUNT</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liquid Glass Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="glass-cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Pet Pro Bag</h3>
+      <button class="modal-close-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total Amount</span>
+        <strong id="cartTotalAmount">₹0</strong>
+      </div>
+      <button class="btn-coral full-width" id="checkoutBtn">PROCEED TO CHECKOUT</button>
+    </div>
+  </aside>
+
+  <div class="glass-toast" id="toastNotification"></div>
+
+  <!-- Service Slot Booking Modal -->
+  <div class="glass-modal-backdrop" id="slotModal">
+    <div class="glass-modal-card">
+      <button class="modal-close-btn" id="closeSlotBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-header">
+        <span class="logo-badge"><i class="fa-solid fa-calendar-check"></i></span>
+        <h3 id="slotServiceTitle">Book Service Slot</h3>
+        <p>Select your preferred date, time & mobile number for instant SMS alert</p>
+      </div>
+      <form id="slotBookingForm">
+        <input type="hidden" id="slotServiceId" />
+        <div class="glass-input-group">
+          <label>Select Date</label>
+          <input type="date" id="slotDate" required />
+        </div>
+        <div class="glass-input-group">
+          <label>Select Time Slot</label>
+          <select id="slotTime" required>
+            <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+            <option value="11:30 AM - 01:00 PM">11:30 AM - 01:00 PM</option>
+            <option value="03:00 PM - 04:30 PM">03:00 PM - 04:30 PM</option>
+            <option value="06:00 PM - 07:30 PM">06:00 PM - 07:30 PM</option>
+          </select>
+        </div>
+        <div class="glass-input-group">
+          <label>Mobile Number for Instant Confirmation Alert</label>
+          <input type="tel" id="slotPhone" placeholder="+91 98765 43210" required />
+        </div>
+        <button type="submit" class="btn-coral full-width">CONFIRM SLOT & SEND MOBILE ALERT</button>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
